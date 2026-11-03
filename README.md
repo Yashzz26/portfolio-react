@@ -5,7 +5,7 @@ Welcome to my personal portfolio built with **React**!
 
 ## 🔗 Live Link
 
-https://playful-ganache-fd4ff7.netlify.app/
+https://yash-portfolio-silk-phi.vercel.app/
 
 ---
 
