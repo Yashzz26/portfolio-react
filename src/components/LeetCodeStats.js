@@ -4,6 +4,10 @@ import "./LeetCodeStats.css";
 
 const USERNAME = "Yashzz26";
 const PROFILE_URL = "https://leetcode.com/u/Yashzz26/";
+const formatCount = (value, fallback = "0") => {
+  const count = Number(value);
+  return Number.isFinite(count) ? count.toLocaleString() : fallback;
+};
 const QUERY = `
   query userProgress($username: String!, $currentYear: Int!, $previousYear: Int!) {
     matchedUser(username: $username) {
@@ -84,10 +88,10 @@ const LeetCodeStats = () => {
         const user = data && data.matchedUser;
         if (errors || !user) throw new Error("LeetCode profile unavailable");
 
-        const accepted = user.submitStats.acSubmissionNum;
-        const available = data.allQuestionsCount;
+        const accepted = user.submitStats?.acSubmissionNum || [];
+        const available = data.allQuestionsCount || [];
         const getCount = (items, difficulty) =>
-          items.find((item) => item.difficulty === difficulty)?.count || 0;
+          Number(items.find((item) => item.difficulty === difficulty)?.count) || 0;
         const difficulties = ["Easy", "Medium", "Hard"].map((difficulty) => ({
           name: difficulty,
           solved: getCount(accepted, difficulty),
@@ -102,7 +106,7 @@ const LeetCodeStats = () => {
 
         setStats({
           totalSolved,
-          ranking: user.profile.ranking,
+          ranking: Number(user.profile?.ranking) || null,
           totalQuestions: difficulties.reduce((total, item) => total + item.total, 0),
           difficulties,
           ...activity,
@@ -124,7 +128,9 @@ const LeetCodeStats = () => {
             <a className="lc-profile-header" href={PROFILE_URL} target="_blank" rel="noopener noreferrer">
               <span className="lc-brand-mark" aria-hidden="true"><i /></span>
               <span className="lc-username">{USERNAME}</span>
-              <span className="lc-ranking">#{stats.ranking.toLocaleString()}</span>
+              <span className="lc-ranking">
+                {stats.ranking ? `#${formatCount(stats.ranking)}` : "Rank unavailable"}
+              </span>
             </a>
 
             <div className="lc-progress-layout">
@@ -132,7 +138,7 @@ const LeetCodeStats = () => {
                 className="lc-total-ring"
                 style={{ "--lc-progress": `${Math.min((stats.totalSolved / stats.totalQuestions) * 100, 100)}%` }}
                 aria-label={`${stats.totalSolved} problems solved`}>
-                <span>{stats.totalSolved.toLocaleString()}</span>
+                <span>{formatCount(stats.totalSolved)}</span>
               </div>
 
               <div className="lc-difficulty-list">
@@ -140,7 +146,7 @@ const LeetCodeStats = () => {
                   <div className={`lc-difficulty lc-${difficulty.name.toLowerCase()}`} key={difficulty.name}>
                     <div className="lc-difficulty-heading">
                       <span>{difficulty.name}</span>
-                      <span>{difficulty.solved} / {difficulty.total.toLocaleString()}</span>
+                      <span>{formatCount(difficulty.solved)} / {formatCount(difficulty.total)}</span>
                     </div>
                     <div className="lc-progress-track" aria-label={`${difficulty.name}: ${difficulty.solved} of ${difficulty.total} solved`}>
                       <span style={{ width: `${difficulty.total ? Math.min((difficulty.solved / difficulty.total) * 100, 100) : 0}%` }} />
@@ -151,8 +157,8 @@ const LeetCodeStats = () => {
             </div>
 
             <div className="lc-activity-row">
-              <span><strong>{stats.submissionsToday.toLocaleString()}</strong> submissions today</span>
-              <span><strong>{stats.streak.toLocaleString()}</strong> day current streak</span>
+              <span><strong>{formatCount(stats.submissionsToday)}</strong> submissions today</span>
+              <span><strong>{formatCount(stats.streak)}</strong> day current streak</span>
               <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">View profile ↗</a>
             </div>
             <p className="lc-note">Daily activity counts submissions. LeetCode does not provide a public accepted-solve count by day.</p>

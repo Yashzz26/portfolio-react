@@ -20,7 +20,7 @@ const Education = () => {
       school: "",
       year: "2022, 80%",
     },
-    { degree: "First Year CGPA:", school: "", year: "9.05" },
+    { degree: "First-year CGPA", school: "", year: "9.05" },
   ];
 
   return (

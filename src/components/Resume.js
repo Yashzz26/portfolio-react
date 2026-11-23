@@ -10,11 +10,11 @@ const Resume = () => {
       ref={ref}
       className={`scroll-hidden from-scale ${isVisible ? "scroll-visible" : ""}`}>
       <h2>Resume</h2>
-<a
+      <a
         href="mailto:yashbhadane483@gmail.com?subject=Resume%20Request"
         className="resume-btn"
       >
-        Request Resume
+        Request resume
       </a>
     </section>
   );

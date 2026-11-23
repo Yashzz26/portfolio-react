@@ -1,91 +1,69 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useContext } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { ThemeContext } from "../context/ThemeContext";
-
-const phrases = [
-  "Aspiring Full Stack Developer",
-  "MERN Stack Developer",
-  "Creative Problem Solver",
-  "Tech Enthusiast",
-];
 
 const Header = () => {
   const { isDarkMode, toggleTheme } = useContext(ThemeContext);
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [letterIndex, setLetterIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentPhrase = phrases[phraseIndex];
-    let timeout;
-
-    if (!isDeleting && letterIndex < currentPhrase.length) {
-      timeout = setTimeout(() => {
-        setLetterIndex((prev) => prev + 1);
-      }, 60);
-    } else if (isDeleting && letterIndex > 0) {
-      timeout = setTimeout(() => {
-        setLetterIndex((prev) => prev - 1);
-      }, 30);
-    } else if (!isDeleting && letterIndex === currentPhrase.length) {
-      timeout = setTimeout(() => {
-        setIsDeleting(true);
-      }, 1200);
-    } else if (isDeleting && letterIndex === 0) {
-      setIsDeleting(false);
-      setPhraseIndex((prev) => (prev + 1) % phrases.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [letterIndex, isDeleting, phraseIndex]);
+  const nextTheme = isDarkMode ? "light" : "dark";
 
   return (
-    <header className="header-animated-bg" style={{ position: "relative" }}>
-      <div className="theme-switch-wrapper">
-        <div
-          className={`theme-switch ${isDarkMode ? "dark" : "light"}`}
+    <header className="site-header" id="home">
+      <div className="site-nav container">
+        <a className="site-wordmark" href="#home" aria-label="Yash Bhadane, home">
+          YB<span>.</span>
+        </a>
+
+        <nav className="site-nav-links" aria-label="Main navigation">
+          <a href="#projects">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          className="theme-switch"
           onClick={toggleTheme}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggleTheme();
-            }
-          }}
-          tabIndex={0}
-          role="switch"
-          aria-checked={!isDarkMode}
-          aria-label={
-            isDarkMode ? "Switch to light mode" : "Switch to dark mode"
-          }
-          title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}>
-          <div className="theme-orb">
-            <div className="crater crater-1"></div>
-            <div className="crater crater-2"></div>
-            <div className="crater crater-3"></div>
-            {[...Array(8)].map((_, i) => (
-              <div key={i} className={`ray ray-${i + 1}`}></div>
-            ))}
+          aria-label={`Switch to ${nextTheme} theme`}
+          aria-pressed={!isDarkMode}
+          title={`Switch to ${nextTheme} theme`}>
+          <FontAwesomeIcon icon={isDarkMode ? faSun : faMoon} aria-hidden="true" />
+          <span>{isDarkMode ? "Light" : "Dark"}</span>
+        </button>
+      </div>
+
+      <div className="hero-grid container">
+        <div className="hero-copy">
+          <p className="hero-kicker">AI &amp; Data Science · Full-stack development</p>
+          <h1>Building storefronts and tools for the web</h1>
+          <p className="hero-summary">
+            I’m Yash Bhadane, an AI &amp; Data Science student at D. Y. Patil
+            College of Engineering, Akurdi. I build responsive web experiences
+            with React, Node.js, and MongoDB.
+          </p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">Explore my work</a>
+            <a className="button-secondary" href="#contact">Get in touch</a>
           </div>
-          <div className="theme-decorations">
-            <div className="star star-1"></div>
-            <div className="star star-2"></div>
-            <div className="star star-3"></div>
-            <div className="cloud cloud-1"></div>
-            <div className="cloud cloud-2"></div>
-          </div>
+          <p className="hero-study">B.Tech · 2024–2028</p>
         </div>
+
+        <figure className="hero-portrait">
+          <img
+            src={`${process.env.PUBLIC_URL}/photo.jpg`}
+            alt="Yash Bhadane outdoors"
+            width="2383"
+            height="1341"
+            fetchPriority="high"
+          />
+          <figcaption>
+            <span>Selected project</span>
+            <a href="https://larora-studio.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Furniture Store <span aria-hidden="true">↗</span>
+            </a>
+          </figcaption>
+        </figure>
       </div>
-      <div className="profile-container">
-        <img
-          src={process.env.PUBLIC_URL + "/photo.jpg"}
-          alt="Yash Bhadane"
-          className="profile-pic"
-        />
-      </div>
-      <h1>Yash Bhadane</h1>
-      <p>
-        {phrases[phraseIndex].substring(0, letterIndex)}
-        <span className="cursor">|</span>
-      </p>
     </header>
   );
 };

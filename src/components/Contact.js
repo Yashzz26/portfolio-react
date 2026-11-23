@@ -83,11 +83,10 @@ const Contact = () => {
       id="contact"
       ref={ref}
       className={`scroll-hidden from-bottom ${isVisible ? "scroll-visible" : ""}`}>
-      <h2>Contact Me</h2>
+      <h2>Contact</h2>
 
       <p className="contact-intro">
-        Feel free to reach out for collaborations, job opportunities, or just a
-        friendly hello!
+        For project work, collaboration, or opportunities, reach me here.
       </p>
 
       <div className="contact-grid">
@@ -111,7 +110,7 @@ const Contact = () => {
             }>
             <div
               className={`copy-feedback ${copiedIndex === index ? "show" : ""}`}>
-              Copied!
+              Copied
             </div>
             <div className="contact-card-inner">
               <div className="contact-icon-wrapper">

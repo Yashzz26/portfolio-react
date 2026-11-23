@@ -29,7 +29,7 @@ const Projects = () => {
     {
       title: "Full Stack Villa Booking",
       description:
-        "A comprehensive villa booking platform where users can browse available villas, view detailed information, check availability, and make reservations. Features an admin panel for managing villas, bookings, and user reservations with full CRUD operations.",
+        "A booking platform for browsing villas, checking availability, and managing reservations through separate guest and admin portals.",
       userLink: "#",
       adminLink: "#",
       isDualButton: true,
@@ -38,21 +38,21 @@ const Projects = () => {
     {
       title: "Chronix - E-Commerce Watch Store",
       description:
-        "A sleek and responsive e-commerce front-end for a luxury watch store. Features a modern UI, detailed product pages, a functional shopping cart, and a simulated checkout process, all built with vanilla HTML, CSS, and JavaScript.",
+        "A watch storefront with product pages, a shopping cart, and a simulated checkout, built with HTML, CSS, and JavaScript.",
       link: "https://yashzz26.github.io/E-Commerce-Web-Store-Watches-/",
       tags: ["HTML5", "CSS3", "JavaScript", "UI/UX"],
     },
     {
       title: "Dynamic Weather App",
       description:
-        "A user-friendly weather application that provides real-time weather data using an external API. It features a clean interface, hourly/daily forecasts, dynamic weather icons, and details like humidity and wind speed.",
+        "A weather app that uses an external API for current conditions, hourly and daily forecasts, humidity, and wind speed.",
       link: "https://yashzz26.github.io/Weather-App/",
       tags: ["JavaScript", "Weather API", "DOM Manipulation"],
     },
     {
       title: "SmartSpend - Expense Tracker App",
       description:
-        "A practical front-end for an expense tracking application. Users can log expenses, categorize them, and view a summary of their spending. This project demonstrates DOM manipulation and data handling with JavaScript.",
+        "An expense tracker for logging and categorizing spending, with summaries saved in the browser.",
       link: "https://yashzz26.github.io/Budget-Expense-Tracker/",
       tags: ["JavaScript", "Local Storage", "Chart.js"],
     },
@@ -63,7 +63,7 @@ const Projects = () => {
       id="projects"
       ref={ref}
       className={`scroll-hidden from-bottom ${isVisible ? "scroll-visible" : ""}`}>
-      <h2>Projects</h2>
+      <h2>Selected work</h2>
       <div className="project-list">
         {projects.map((project, index) => (
           <div
@@ -71,12 +71,13 @@ const Projects = () => {
             className={`project-card ${index === 0 ? "featured-card" : "normal-card"} scroll-hidden from-bottom stagger-${index + 1} ${isVisible ? "scroll-visible" : ""}`}>
             <div className="project-content">
               <div className="project-card-header">
+                <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
                 <h3>{project.title}</h3>
               </div>
               <p className="project-description">{project.description}</p>
 
               {project.tags && (
-                <div className="project-tags">
+                <div className="project-tags" aria-label="Project technologies and category">
                   {project.tags.map((tag, tIndex) => (
                     <span key={tIndex} className="tech-tag">
                       {tag}
@@ -127,7 +128,7 @@ const Projects = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary">
-                    View Project
+                      Open live project <span aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
