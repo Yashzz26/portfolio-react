@@ -6,6 +6,27 @@ const Projects = () => {
 
   const projects = [
     {
+      title: "Jewellery Store",
+      description:
+        "An elegant e-commerce storefront focused on product discovery and a refined shopping experience.",
+      link: "https://jewellery-frontend-zeta.vercel.app/",
+      tags: ["E-commerce", "Frontend", "Vercel"],
+    },
+    {
+      title: "Furniture Store",
+      description:
+        "A polished furniture storefront with elegant product presentation and a refined browsing experience.",
+      link: "https://larora-studio.vercel.app/",
+      tags: ["E-commerce", "Frontend", "Vercel"],
+    },
+    {
+      title: "Luxe Estate",
+      description:
+        "A premium real estate experience for exploring properties through a modern, visually engaging interface.",
+      link: "https://luxe-estate-liart-two.vercel.app/",
+      tags: ["Real Estate", "Frontend", "Vercel"],
+    },
+    {
       title: "Full Stack Villa Booking",
       description:
         "A comprehensive villa booking platform where users can browse available villas, view detailed information, check availability, and make reservations. Features an admin panel for managing villas, bookings, and user reservations with full CRUD operations.",

@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import GitHubStats from "./components/GitHubStats";
+import LeetCodeStats from "./components/LeetCodeStats";
 import Education from "./components/Education";
 import Projects from "./components/Projects";
 import Resume from "./components/Resume";
@@ -18,6 +19,7 @@ function App() {
         <About />
         <Skills />
         <GitHubStats />
+        <LeetCodeStats />
         <Education />
         <Projects />
         <Resume />

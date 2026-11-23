@@ -1,0 +1,222 @@
+.lc-panel {
+  width: 100%;
+  padding: 14px 20px 16px;
+  border: 1px solid #202329;
+  border-radius: 10px;
+  background: #101114;
+  color: #f2f2f3;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.lc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f3f4f6;
+  font-size: 1.08rem;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.lc-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lc-profile-header:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.lc-brand-mark {
+  position: relative;
+  display: grid;
+  width: 31px;
+  height: 34px;
+  flex: 0 0 31px;
+  place-items: center;
+}
+
+.lc-brand-mark::before,
+.lc-brand-mark::after,
+.lc-brand-mark i {
+  position: absolute;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-top: 3px solid #f89f1b;
+  border-left: 3px solid #f89f1b;
+  border-radius: 3px 0 0;
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.lc-brand-mark::before {
+  top: 4px;
+  left: 9px;
+}
+
+.lc-brand-mark::after {
+  top: 14px;
+  left: 5px;
+  border-color: #fff;
+  transform: rotate(-135deg);
+}
+
+.lc-brand-mark i {
+  top: 12px;
+  left: 12px;
+  width: 10px;
+  height: 10px;
+  border-color: #f89f1b;
+  transform: rotate(135deg);
+}
+
+.lc-username {
+  color: #f3f3f4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.lc-ranking {
+  margin-left: auto;
+  color: #d0d0d2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.lc-progress-layout {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 0 12px 10px;
+}
+
+.lc-total-ring {
+  position: relative;
+  display: grid;
+  width: 94px;
+  height: 94px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(#f89f1b var(--lc-progress), #424242 0);
+  transform: rotate(12deg);
+}
+
+.lc-total-ring::before {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #101114;
+  content: "";
+}
+
+.lc-total-ring span {
+  position: relative;
+  color: #f1f1f2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  transform: rotate(-12deg);
+}
+
+.lc-difficulty-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lc-difficulty-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: #e8e8e9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lc-difficulty-heading span:last-child {
+  color: #c9c9cb;
+  font-size: 0.88rem;
+}
+
+.lc-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #424242;
+}
+
+.lc-progress-track span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+}
+
+.lc-easy .lc-progress-track span { background: #43bd66; }
+.lc-medium .lc-progress-track span { background: #f8a72c; }
+.lc-hard .lc-progress-track span { background: #ed5353; }
+
+.lc-activity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 12px 0;
+  border-top: 1px solid #25262b;
+  color: #aeb0b6;
+  font-size: 0.76rem;
+}
+
+.lc-activity-row strong {
+  color: #f2f2f3;
+}
+
+.lc-activity-row a {
+  margin-left: auto;
+  color: #f5aa36;
+  font-weight: 650;
+}
+
+.lc-note {
+  margin: 8px 12px 0;
+  color: #85878d;
+  font-size: 0.7rem;
+}
+
+.lc-message {
+  min-height: 100px;
+  padding: 24px 12px;
+  color: #aeb0b6;
+}
+
+@media (max-width: 520px) {
+  .lc-panel { padding: 12px 13px 14px; }
+  .lc-progress-layout {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    padding-inline: 6px;
+  }
+  .lc-total-ring { width: 70px; height: 70px; }
+  .lc-total-ring::before { width: 60px; height: 60px; }
+  .lc-total-ring span { font-size: 1.3rem; }
+  .lc-profile-header { padding-inline: 6px; }
+  .lc-username { font-size: 1.15rem; }
+  .lc-ranking { font-size: 0.9rem; }
+  .lc-difficulty-heading { font-size: 0.92rem; }
+  .lc-difficulty-heading span:last-child { font-size: 0.78rem; }
+  .lc-activity-row { padding-inline: 6px; gap: 8px 12px; }
+  .lc-activity-row a { margin-left: 0; }
+  .lc-note { margin-inline: 6px; }
+}

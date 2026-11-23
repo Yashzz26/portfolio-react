@@ -40,6 +40,8 @@ https://yash-portfolio-silk-phi.vercel.app/
 - 📬 **Minimal Contact Section:** Professional, clean grid with "Click to Copy" functionality and subtle hover effects.
 - 🍱 **Bento Box Projects:** Premium, interactive project cards with modern glassmorphism.
 - 📊 **Accurate GitHub Stats:** Real-time contribution data fetched via the GitHub GraphQL API.
+- 🧩 **LeetCode Progress:** Public accepted-problem total, today's submission activity, and current activity streak.
+- 🚀 **Automatic Vercel Deploys:** GitHub Actions deploys every push to `main` to Vercel.
 - 🎵 **Integrated Music Player:** Listen to curated tracks while browsing.
 - 📱 **Fully Responsive:** Seamlessly adapts to mobile, tablet, and desktop screens.
 - 🚀 **Smooth Scroll Animations:** Engaging entrance animations for every section.
@@ -61,7 +63,17 @@ npm install
 npm run dev
 ```
 
-The app will open at [http://localhost:3000]
+The app will open at [http://localhost:3000](http://localhost:3000). The LeetCode endpoint is proxied locally by the React development server.
+
+## 🚢 GitHub Actions Deployment
+
+The workflow in `.github/workflows/deploy-vercel.yml` deploys pushes to `main`. Add these repository secrets in **Settings → Secrets and variables → Actions**:
+
+- `VERCEL_TOKEN` — a Vercel access token.
+- `VERCEL_ORG_ID` — the team or account ID from the linked Vercel project's settings.
+- `VERCEL_PROJECT_ID` — the project ID from the linked Vercel project's settings.
+
+After adding the secrets, pushing to `main` builds and deploys the site at [yash-portfolio-silk-phi.vercel.app](https://yash-portfolio-silk-phi.vercel.app/). The GitHub workflow deploys the same Vercel project; it does not create a separate site.
 
 ---
 
