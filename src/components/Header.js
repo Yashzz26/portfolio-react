@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { ThemeContext } from "../context/ThemeContext";
+import { Marker, MarkerGroup } from "./MarkerText";
 
 const Header = () => {
   const { isDarkMode, toggleTheme } = useContext(ThemeContext);
@@ -10,16 +11,6 @@ const Header = () => {
   return (
     <header className="site-header" id="home">
       <div className="site-nav container">
-        <a className="site-wordmark" href="#home" aria-label="Yash Bhadane, home">
-          YB<span>.</span>
-        </a>
-
-        <nav className="site-nav-links" aria-label="Main navigation">
-          <a href="#projects">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
         <button
           type="button"
           className="theme-switch"
@@ -34,13 +25,48 @@ const Header = () => {
 
       <div className="hero-grid container">
         <div className="hero-copy">
-          <p className="hero-kicker">AI &amp; Data Science · Full-stack development</p>
           <h1>Building storefronts and tools for the web</h1>
-          <p className="hero-summary">
-            I’m Yash Bhadane, an AI &amp; Data Science student at D. Y. Patil
-            College of Engineering, Akurdi. I build responsive web experiences
-            with React, Node.js, and MongoDB.
-          </p>
+          <MarkerGroup as="div" className="hero-summary">
+            <p>
+              I’m <strong>Yash Bhadane</strong>, a{" "}
+              <Marker variant="highlight" order={0}>
+                Full-Stack Developer
+              </Marker>{" "}
+              and Artificial Intelligence &amp; Data Science student at D. Y.
+              Patil College of Engineering, Akurdi.
+            </p>
+            <p>
+              I build modern web applications with a focus on{" "}
+              <Marker variant="underline" order={1}>
+                clean design
+              </Marker>
+              , seamless user experiences, and efficient backend architecture.
+              My expertise lies in{" "}
+              <Marker variant="box" order={2}>
+                React, Node.js, Express.js
+              </Marker>
+              , MongoDB, and MySQL.
+            </p>
+            <p>
+              My projects range from interactive{" "}
+              <Marker variant="underline" order={3}>
+                3D web experiences
+              </Marker>{" "}
+              and e-commerce platforms to intelligent management systems.
+            </p>
+            <p>
+              Beyond development, I’m exploring Artificial Intelligence,{" "}
+              <Marker variant="circle" order={4}>
+                Machine Learning
+              </Marker>
+              , and emerging technologies. I believe in continuous learning,
+              creative problem-solving, and building digital experiences that{" "}
+              <Marker variant="highlight" order={5}>
+                make a difference
+              </Marker>
+              .
+            </p>
+          </MarkerGroup>
           <div className="hero-actions">
             <a className="button-primary" href="#projects">Explore my work</a>
             <a className="button-secondary" href="#contact">Get in touch</a>

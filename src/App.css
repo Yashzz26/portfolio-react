@@ -117,39 +117,10 @@ section > h2 {
 }
 
 .site-nav {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: 68px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.site-wordmark {
-  justify-self: start;
-  color: var(--primary-text);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.site-wordmark span {
-  color: var(--accent-color);
-}
-
-.site-nav-links {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  gap: 24px;
-}
-
-.site-nav-links a {
-  color: var(--secondary-text);
-  font-size: 13px;
-  transition: color 150ms ease;
-}
-
-.site-nav-links a:hover {
-  color: var(--primary-text);
+  padding-top: 20px;
 }
 
 .theme-switch {
@@ -184,7 +155,7 @@ section > h2 {
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   align-items: center;
   gap: clamp(40px, 7vw, 88px);
-  padding-block: 64px 72px;
+  padding-block: 44px 72px;
 }
 
 .hero-copy {
@@ -217,11 +188,24 @@ section > h2 {
 }
 
 .hero-summary {
-  max-width: 54ch;
+  max-width: 60ch;
   margin: 24px 0 0;
   color: var(--secondary-text);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+.hero-summary p {
+  margin: 0;
+}
+
+.hero-summary p + p {
+  margin-top: 12px;
+}
+
+.hero-summary strong {
+  color: var(--primary-text);
+  font-weight: 600;
 }
 
 .hero-actions {
@@ -371,8 +355,16 @@ section > h2 {
   font-size: 28px;
 }
 
-.skill-icon svg {
+.skill-icon svg,
+.skill-icon img {
   display: block;
+}
+
+.skill-icon img {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: contain;
 }
 
 /* Projects */
@@ -730,17 +722,7 @@ footer p {
   }
 
   .site-nav {
-    grid-template-columns: auto 1fr auto;
-    min-height: 60px;
-  }
-
-  .site-nav-links {
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .site-nav-links a {
-    font-size: 12px;
+    padding-top: 16px;
   }
 
   .theme-switch {
@@ -839,14 +821,6 @@ footer p {
 }
 
 @media (max-width: 360px) {
-  .site-nav-links {
-    gap: 8px;
-  }
-
-  .site-nav-links a {
-    font-size: 11px;
-  }
-
   #resume {
     flex-direction: column;
   }

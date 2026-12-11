@@ -1,39 +1,30 @@
-import React from "react";
+import React, { useContext } from "react";
+import { FaMobileAlt, FaRocket } from "react-icons/fa";
+import { ThemeContext } from "../context/ThemeContext";
 import useScrollAnimation from "../hooks/useScrollAnimation";
 import { InfiniteSlider } from "./core/infinite-slider";
-import {
-  SiHtml5,
-  SiCsswizardry,
-  SiJavascript,
-  SiReact,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiBootstrap,
-  SiTailwindcss,
-} from "react-icons/si";
-import { FaMobileAlt, FaRocket } from "react-icons/fa";
 
-const techLogos = [
-  { node: <SiHtml5 />, title: "HTML5" },
-  { node: <SiCsswizardry />, title: "CSS3" },
-  { node: <SiJavascript />, title: "JavaScript (ES6+)" },
-  { node: <SiReact />, title: "React.js" },
-  { node: <SiNodedotjs />, title: "Node.js" },
-  { node: <SiExpress />, title: "Express.js" },
-  { node: <SiMongodb />, title: "MongoDB" },
-  { node: <FaMobileAlt />, title: "Responsive Web Design" },
-  { node: <SiGit />, title: "Git" },
-  { node: <SiGithub />, title: "GitHub" },
-  { node: <FaRocket />, title: "Web Performance Optimization" },
-  { node: <SiBootstrap />, title: "Bootstrap" },
-  { node: <SiTailwindcss />, title: "Tailwind" },
+const SKILL_ITEMS = [
+  { iconId: "html", title: "HTML5" },
+  { iconId: "css", title: "CSS3" },
+  { iconId: "js", title: "JavaScript (ES6+)" },
+  { iconId: "react", title: "React.js" },
+  { iconId: "nodejs", title: "Node.js" },
+  { iconId: "express", title: "Express.js" },
+  { iconId: "mongodb", title: "MongoDB" },
+  { iconId: "firebase", title: "Firebase" },
+  { fallback: <FaMobileAlt />, title: "Responsive Web Design" },
+  { iconId: "git", title: "Git" },
+  { iconId: "github", title: "GitHub" },
+  { fallback: <FaRocket />, title: "Web Performance Optimization" },
+  { iconId: "bootstrap", title: "Bootstrap" },
+  { iconId: "tailwind", title: "Tailwind" },
 ];
 
 const Skills = () => {
   const { ref, isVisible } = useScrollAnimation();
+  const { isDarkMode } = useContext(ThemeContext);
+  const iconTheme = isDarkMode ? "dark" : "light";
 
   return (
     <section
@@ -49,9 +40,22 @@ const Skills = () => {
         reverse
         ariaLabel="Technologies and development skills"
       >
-        {techLogos.map((item) => (
+        {SKILL_ITEMS.map((item) => (
           <span className="skill-marquee-item" key={item.title}>
-            <span className="skill-icon" aria-hidden="true">{item.node}</span>
+            <span className="skill-icon" aria-hidden="true">
+              {item.iconId ? (
+                <img
+                  src={`https://skillicons.dev/icons?i=${item.iconId}&theme=${iconTheme}`}
+                  alt=""
+                  width="32"
+                  height="32"
+                  decoding="async"
+                  draggable={false}
+                />
+              ) : (
+                item.fallback
+              )}
+            </span>
             <span>{item.title}</span>
           </span>
         ))}

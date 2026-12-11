@@ -11,10 +11,11 @@ const Resume = () => {
       className={`scroll-hidden from-scale ${isVisible ? "scroll-visible" : ""}`}>
       <h2>Resume</h2>
       <a
-        href="mailto:yashbhadane483@gmail.com?subject=Resume%20Request"
+        href={`${process.env.PUBLIC_URL}/Yash_Resume.pdf`}
+        download="Yash_Resume.pdf"
         className="resume-btn"
       >
-        Request resume
+        Download resume
       </a>
     </section>
   );

@@ -1,0 +1,152 @@
+.marker-item {
+  --marker-color: var(--accent-color);
+  --marker-highlight-bg: rgba(186, 149, 36, 0.36);
+  --marker-delay: 0ms;
+  --marker-duration: 950ms;
+  position: relative;
+  display: inline-block;
+  color: var(--primary-text);
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.marker-item--underline {
+  --marker-color: #e8844c;
+  --marker-duration: 920ms;
+}
+
+.marker-item--box {
+  --marker-color: #3fb96d;
+  --marker-duration: 1150ms;
+  padding-inline: 2px;
+  margin-inline: 0.15em;
+}
+
+.marker-item--circle {
+  --marker-color: #60a5fa;
+  --marker-duration: 1250ms;
+  padding-inline: 3px;
+  margin-inline: 0.15em;
+}
+
+.marker-item--strike {
+  --marker-color: #f06a6a;
+  --marker-duration: 820ms;
+  color: var(--muted-text);
+}
+
+.light-theme .marker-item--highlight {
+  --marker-highlight-bg: rgba(234, 196, 62, 0.44);
+}
+
+.light-theme .marker-item--underline {
+  --marker-color: #c85a1e;
+}
+
+.light-theme .marker-item--box {
+  --marker-color: #15803d;
+}
+
+.light-theme .marker-item--circle {
+  --marker-color: #2563eb;
+}
+
+.light-theme .marker-item--strike {
+  --marker-color: #dc2626;
+}
+
+.marker-text-content {
+  position: relative;
+  z-index: 1;
+}
+
+.marker-svg {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Highlight marker swipe behind text */
+.marker-svg--highlight {
+  inset: 0.08em -0.22em -0.02em -0.22em;
+  width: calc(100% + 0.44em);
+  height: calc(100% - 0.06em);
+  z-index: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--marker-duration) var(--ease-out) var(--marker-delay);
+}
+
+.marker-highlight-shape {
+  fill: var(--marker-highlight-bg);
+}
+
+.marker-item.is-visible .marker-svg--highlight {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Hand-drawn stroke variants (underline, box, circle, strike) */
+.marker-svg--underline {
+  left: -4px;
+  right: -4px;
+  bottom: -0.24em;
+  width: calc(100% + 8px);
+  height: 0.46em;
+  z-index: 2;
+}
+
+.marker-svg--box {
+  inset: -0.16em -0.32em;
+  width: calc(100% + 0.64em);
+  height: calc(100% + 0.32em);
+  z-index: 2;
+}
+
+.marker-svg--circle {
+  inset: -0.28em -0.48em;
+  width: calc(100% + 0.96em);
+  height: calc(100% + 0.56em);
+  z-index: 2;
+}
+
+.marker-svg--strike {
+  left: -5px;
+  right: -5px;
+  top: 0;
+  bottom: 0;
+  width: calc(100% + 10px);
+  height: 100%;
+  z-index: 2;
+}
+
+.marker-stroke-path {
+  fill: none;
+  stroke: var(--marker-color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marker-stroke-path--pending {
+  opacity: 0;
+}
+
+.marker-item.is-visible .marker-stroke-path {
+  transition: stroke-dashoffset var(--marker-duration) var(--ease-out) var(--marker-delay);
+}
+
+.marker-item--underline .marker-stroke-path,
+.marker-item--strike .marker-stroke-path {
+  stroke-width: 2.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-svg--highlight {
+    clip-path: inset(0 0 0 0) !important;
+    transition: none !important;
+  }
+
+  .marker-stroke-path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}
