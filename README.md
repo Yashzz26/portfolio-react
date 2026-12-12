@@ -5,7 +5,7 @@ Welcome to my personal portfolio built with **React**!
 
 ## 🔗 Live Link
 
-https://yash-portfolio-silk-phi.vercel.app/
+https://yashzz26.vercel.app/
 
 ---
 
@@ -73,7 +73,7 @@ The workflow in `.github/workflows/deploy-vercel.yml` deploys pushes to `main`. 
 - `VERCEL_ORG_ID` — the team or account ID from the linked Vercel project's settings.
 - `VERCEL_PROJECT_ID` — the project ID from the linked Vercel project's settings.
 
-After adding the secrets, pushing to `main` builds and deploys the site at [yash-portfolio-silk-phi.vercel.app](https://yash-portfolio-silk-phi.vercel.app/). The GitHub workflow deploys the same Vercel project; it does not create a separate site.
+After adding the secrets, pushing to `main` builds and deploys the site at [yashzz26.vercel.app](https://yashzz26.vercel.app/). The GitHub workflow deploys the same Vercel project; it does not create a separate site.
 
 ---
 

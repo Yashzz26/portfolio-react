@@ -28,42 +28,11 @@
   text-decoration: none;
 }
 
-.lc-brand-mark {
-  position: relative;
-  display: grid;
-  width: 28px;
-  height: 30px;
-  flex: 0 0 28px;
-  place-items: center;
-}
-
-.lc-brand-mark::before,
-.lc-brand-mark::after,
-.lc-brand-mark i {
-  position: absolute;
+.lc-brand-svg {
   display: block;
-  width: 13px;
-  height: 13px;
-  border-top: 2px solid var(--accent-color);
-  border-left: 2px solid var(--accent-color);
-  border-radius: 2px 0 0;
-  content: "";
-  transform: rotate(-45deg);
-}
-
-.lc-brand-mark::before { top: 4px; left: 8px; }
-.lc-brand-mark::after {
-  top: 12px;
-  left: 4px;
-  border-color: var(--primary-text);
-  transform: rotate(-135deg);
-}
-.lc-brand-mark i {
-  top: 12px;
-  left: 12px;
-  width: 8px;
-  height: 8px;
-  transform: rotate(135deg);
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
 }
 
 .lc-username {
